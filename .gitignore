@@ -1,0 +1,17 @@
+# Entorno virtual de Python
+/venv/
+
+# Archivos compilados de Python
+__pycache__/
+*.pyc
+
+# Archivos de configuración local 
+/trytond.conf
+
+# Dependencias de Node.js (se reinstalan con 'npm install')
+/sao/node_modules/
+
+# Logs de NPM
+/npm-debug.log*
+/yarn-debug.log*
+/yarn-error.log*

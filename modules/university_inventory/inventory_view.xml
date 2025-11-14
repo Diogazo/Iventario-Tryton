@@ -1,0 +1,131 @@
+<?xml version="1.0"?>
+<tryton>
+<data>
+
+    <record model="ir.action.act_window" id="act_location_form">
+        <field name="name">Ubicaciones</field>
+        <field name="res_model">university.location</field>
+    </record>
+
+    <record model="ir.ui.view" id="location_tree">
+        <field name="model">university.location</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <![CDATA[
+            <tree>
+                <field name="name"/>
+                <field name="code"/>
+            </tree>
+            ]]>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="location_form">
+        <field name="model">university.location</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <![CDATA[
+            <form>
+                <label name="name"/>
+                <field name="name"/>
+                <label name="code"/>
+                <field name="code"/>
+            </form>
+            ]]>
+        </field>
+    </record>
+
+
+    <record model="ir.action.act_window" id="act_equipment_form">
+        <field name="name">Equipos</field>
+        <field name="res_model">university.equipment</field>
+    </record>
+
+    <record model="ir.ui.view" id="equipment_tree">
+        <field name="model">university.equipment</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <![CDATA[
+            <tree>
+                <field name="name"/>
+                <field name="serial_number"/>
+                <field name="status"/>
+                <field name="location"/>
+            </tree>
+            ]]>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="equipment_form">
+        <field name="model">university.equipment</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <![CDATA[
+            <form>
+                <group id="header" col="4">
+                    <label name="name"/>
+                    <field name="name" colspan="3"/>
+                    <label name="serial_number"/>
+                    <field name="serial_number"/>
+                    <label name="status"/>
+                    <field name="status"/>
+                    <label name="location"/>
+                    <field name="location"/>
+                </group>
+                
+                <notebook>
+                    <page string="Mantenimiento" id="maintenance">
+                        <field name="logs"/>
+                    </page>
+                </notebook>
+            </form>
+            ]]>
+        </field>
+    </record>
+
+
+    <record model="ir.ui.view" id="maintenance_log_tree">
+        <field name="model">university.maintenance.log</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <![CDATA[
+            <tree>
+                <field name="date"/>
+                <field name="description" tree_invisible="True"/>
+            </tree>
+            ]]>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="maintenance_log_form">
+        <field name="model">university.maintenance.log</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <![CDATA[
+            <form>
+                <label name="date"/>
+                <field name="date"/>
+                <label name="equipment"/>
+                <field name="equipment"/>
+                <label name="description"/>
+                <field name="description" colspan="3"/>
+            </form>
+            ]]>
+        </field>
+    </record>
+
+
+    <menuitem name="Inventario U" id="menu_university_inventory_root"/>
+
+    <menuitem name="Equipos" parent="menu_university_inventory_root"
+        action="act_equipment_form" id="menu_equipment"
+        sequence="10"/>
+        
+    <menuitem name="Configuración" parent="menu_university_inventory_root"
+        id="menu_university_inventory_config" sequence="90"/>
+    <menuitem name="Ubicaciones" parent="menu_university_inventory_config"
+        action="act_location_form" id="menu_location"
+        sequence="10"/>
+
+</data>
+</tryton>
